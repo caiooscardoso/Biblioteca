@@ -1,0 +1,218 @@
+﻿@{
+	ViewData["Title"] = "Biblioteca - Início";
+}
+
+<style>
+	/* -------------------------------------- */
+	/* ESTILOS GERAIS DA PÁGINA HOME */
+	/* -------------------------------------- */
+	.home-root {
+		font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%); /* Fundo suave */
+		min-height: 80vh; /* Ocupa a altura da tela */
+		padding: 40px 20px;
+		color: #333;
+	}
+
+	.container {
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	/* -------------------------------------- */
+	/* CABEÇALHO (BRAND) */
+	/* -------------------------------------- */
+	.brand {
+		text-align: center;
+		margin-bottom: 50px;
+		padding: 20px;
+		background-color: #ffffff;
+		border-radius: 12px;
+		box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+	}
+
+		.brand h1 {
+			font-size: 2.8rem;
+			color: #007bff; /* Azul primário */
+			margin: 0.5rem 0 0.2rem 0;
+			font-weight: 600;
+		}
+
+		.brand .logo {
+			font-size: 3rem;
+			line-height: 1;
+			animation: pulse 2s infinite;
+		}
+
+		.brand .subtitle {
+			color: #6c757d;
+			font-style: italic;
+			font-size: 1.1rem;
+			margin: 0;
+		}
+
+	/* -------------------------------------- */
+	/* CARTÕES DE NAVEGAÇÃO (CARDS) */
+	/* -------------------------------------- */
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 25px;
+		margin-bottom: 50px;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		padding: 30px 20px;
+		border-radius: 15px;
+		text-decoration: none;
+		color: #333;
+		/* Glassmorphism Effect */
+		background: rgba(255, 255, 255, 0.7);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		border: 1px solid rgba(255, 255, 255, 0.3);
+		box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+		transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+	}
+
+		.card:hover {
+			transform: translateY(-8px); /* Efeito de elevação */
+			box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+			background: rgba(255, 255, 255, 0.9);
+		}
+
+		.card .icon {
+			width: 48px;
+			height: 48px;
+			margin-bottom: 15px;
+			color: #007bff; /* Cor primária para os ícones */
+			stroke-width: 1.8;
+		}
+
+		.card .title {
+			font-size: 1.4rem;
+			font-weight: 600;
+			margin-bottom: 5px;
+			color: #007bff;
+		}
+
+		.card .desc {
+			font-size: 0.95rem;
+			color: #6c757d;
+			line-height: 1.4;
+		}
+
+	/* Cores de destaque por cartão (Opcional) */
+	/* Para adicionar mais distinção visual */
+	.cards a:nth-child(1) .icon {
+		color: #28a745;
+	}
+	/* Livros - Verde */
+	.cards a:nth-child(2) .icon {
+		color: #ffc107;
+	}
+	/* Categorias - Amarelo */
+	.cards a:nth-child(3) .icon {
+		color: #17a2b8;
+	}
+	/* Alunos - Ciano */
+	.cards a:nth-child(4) .icon {
+		color: #dc3545;
+	}
+	/* Empréstimos - Vermelho */
+	.cards a:nth-child(5) .icon {
+		color: #6f42c1;
+	}
+	/* Em Andamento - Roxo */
+
+
+	/* -------------------------------------- */
+	/* RODAPÉ */
+	/* -------------------------------------- */
+	.foot {
+		text-align: center;
+		margin-top: 30px;
+		padding: 15px 0;
+		font-size: 0.85rem;
+		color: #999;
+	}
+
+	/* Animação */
+	@@keyframes pulse {
+		0% {
+			transform: scale(1);
+		}
+
+		50% {
+			transform: scale(1.05);
+		}
+
+		100% {
+			transform: scale(1);
+		}
+	}
+</style>
+
+<section class="home-root">
+	<div class="container">
+		<header class="brand">
+			<div class="logo">📚</div>
+			<h1>Biblioteca da Escola</h1>
+			<p class="subtitle">Um lugar para cultivar curiosidade com delicadeza.</p>
+		</header>
+
+		<nav class="cards">
+			<a asp-controller="Livroes" asp-action="Index" class="card">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M3 5v14a1 1 0 001 1h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+					<path d="M21 5h-9a2 2 0 00-2 2v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+				</svg>
+				<span class="title">Livros</span>
+				<span class="desc">Gerenciar catálogo e estoque</span>
+			</a>
+
+			<a asp-controller="Categorias" asp-action="Index" class="card">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="12" cy="7" r="3" stroke="currentColor" stroke-width="1.5" fill="none"></circle>
+					<path d="M5 21v-2a4 4 0 014-4h6a4 4 0 014 4v2" stroke="currentColor" stroke-width="1.5" fill="none"></path>
+				</svg>
+				<span class="title">Categorias</span>
+				<span class="desc">Organize por temas</span>
+			</a>
+
+			<a asp-controller="Alunoes" asp-action="Index" class="card">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M12 12a5 5 0 100-10 5 5 0 000 10z" stroke="currentColor" stroke-width="1.5" fill="none"></path>
+					<path d="M3 21v-1a4 4 0 014-4h10a4 4 0 014 4v1" stroke="currentColor" stroke-width="1.5" fill="none"></path>
+				</svg>
+				<span class="title">Alunos</span>
+				<span class="desc">Cadastrar e consultar alunos</span>
+			</a>
+
+			<a asp-controller="Emprestimoes" asp-action="Index" class="card">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M3 7h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+					<path d="M7 21V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+					<path d="M17 21V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+				</svg>
+				<span class="title">Empréstimos</span>
+				<span class="desc">Registrar e devolver livros</span>
+			</a>
+
+			<a asp-controller="Emprestimoes" asp-action="EmAndamento" class="card">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+					<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" fill="none"></circle>
+				</svg>
+				<span class="title">Em Andamento</span>
+				<span class="desc">Ver empréstimos não devolvidos</span>
+			</a>
+		</nav>
+
+		<footer class="foot">© @DateTime.Now.Year — Biblioteca da Escola</footer>
+	</div>
+</section>
